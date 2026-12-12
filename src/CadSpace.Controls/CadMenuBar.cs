@@ -16,7 +16,7 @@ public sealed class CadMenuBar : StackPanel
         Add("Draw", ["LINE", "PLINE", "CIRCLE", "ARC", "RECTANG", "POLYGON", "DONUT", "ELLIPSE", "SPLINE", "3DPOLY", "POINT", "HATCH", "GRADIENT", "TEXT", "MTEXT"]);
         Add("Modify", ["MOVE", "COPY", "ROTATE", "SCALE", "MIRROR", "OFFSET", "-", "TRIM", "EXTEND", "FILLET", "CHAMFER", "STRETCH", "PEDIT", "HATCHEDIT", "HATCHGENERATEBOUNDARY", "SPLINEDIT", "JOIN", "MATCHPROP", "DDEDIT", "EATTEDIT", "EXPLODE"]);
         Add("Dimension", ["DIMLINEAR", "DIMALIGNED", "DIMROTATED", "DIMANGULAR", "DIMANGULAR2", "DIMRADIUS", "DIMDIAMETER", "DIMORDINATE", "DIMEDIT"]);
-        Add("Tools", ["LAYER", "LINETYPE", "BLOCK", "INSERT", "-", "DIST", "AREA", "OPTIONS"]);
+        Add("Tools", ["LAYER", "LINETYPE", "BLOCK", "INSERT", "-", "DIST", "AREA", "-", "MACRO", "OPTIONS"]);
         Add("Help", ["HELP", "ABOUT"]);
     }
     private void Add(string label, IEnumerable<string> commands)

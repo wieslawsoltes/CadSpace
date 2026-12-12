@@ -46,9 +46,11 @@ All seven standard DIMENSION subtypes now have typed definitions, shared 2D/3D g
 
 `SPLINEDIT` (`SPE`) adds indexed control-point/weight editing and rational knot insertion that preserves the curve up to floating-point rounding. Supported control-only DXF records retain application data, XDATA and tolerances. See [spline editing and source-data limits](docs/SPLINES.md).
 
+`MACRO` (`MAC`) opens a C# macro editor. Desktop builds compile `.csx` scripts with Roslyn and run them against the active drawing as one Undo step, with rollback on errors or Stop. See [C# macros, the macro API and its trust model](docs/MACROS.md).
+
 ## Drafting, modeling and interchange
 
-The engine exposes **92 command workflows**, including UI commands. Names do not imply every AutoCAD option. See the [command reference](docs/COMMANDS.md).
+The engine exposes **93 command workflows**, including UI commands. Names do not imply every AutoCAD option. See the [command reference](docs/COMMANDS.md).
 
 | Area | Implemented scope |
 | --- | --- |
@@ -396,6 +398,7 @@ dotnet run --project tests/CadSpace.Performance.Tests -c Release
 dotnet run --project tests/CadSpace.Editing.Tests -c Release
 dotnet run --project tests/CadSpace.Dimension.Tests -c Release
 dotnet run --project tests/CadSpace.Spline.Tests -c Release
+dotnet run --project tests/CadSpace.Scripting.Tests -c Release
 ```
 
 The original five suites contain **334 headless regressions**; `tests/CadSpace.Editing.Tests` adds **105 editing and record-safety checks**, plus **64 native-dimension checks**, plus **38 spline checks**, for **541 total**. CI independently audits tested ASCII/binary geometry, styles and widths with zero errors/repairs required; builds Windows/macOS/Linux; packages all libraries; publishes trimmed WebAssembly; and runs real rendered-browser interaction checks. Screenshots, console logs and native checkpoints are retained as artifacts. Current-main builds deploy to GitHub Pages and verify the served commit. Release runs for `v*` tags or a supplied manual version: it repeats the release tests, publishes self-contained single-file desktop executables for Windows, macOS and Linux (x64 and arm64), packs all six libraries with symbols, archives browser/source distributions and emits `SHA256SUMS.txt`. Tags attach the assets to a GitHub Release and publish the packages to NuGet.org with [Trusted Publishing](https://learn.microsoft.com/nuget/nuget-org/trusted-publishing) (OIDC, no stored API key) from the protected `nuget` environment; manual runs are dry runs that only upload workflow artifacts. Signing and notarization are not automatic.

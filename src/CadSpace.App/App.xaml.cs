@@ -21,7 +21,7 @@ public sealed partial class App : Application
     public App() { InitializeComponent(); RequestedTheme = ApplicationTheme.Dark; }
     protected override void OnLaunched(LaunchActivatedEventArgs args)
     {
-        _workspace = new CadWorkspace();
+        _workspace = new CadWorkspace { MacroHost = new MacroHost() };
         MainWindow = new Window { Title = "CadSpace — Drafting & Modeling", Content = _workspace };
         _workspace.FileRequested += ExecuteFile;
         _workspace.PreferencesChanged += QueueWorkspaceSave;

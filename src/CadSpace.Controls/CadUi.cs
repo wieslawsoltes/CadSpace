@@ -67,7 +67,7 @@ public static class CadUi
         "QSELECT" => "Quick Select", "SELECTSIMILAR" => "Select Similar", "PEDIT" => "Edit Polyline", "PLINEWID" => "Width",
         "LAYER" => "Layer Properties", "LINETYPE" => "Linetypes", "TOOLPALETTES" => "Tool Palettes", "PROPERTIES" => "Properties",
         "RENDERSTATS" => "Render Statistics", "UISTATS" => "UI Diagnostics", "VSCURRENT" => "Visual Style",
-        "EXPORT_BINARY" => "Binary DXF", "EXPORT" => "Export DXF", "NEW" => "New", "OPEN" => "Open", "SAVE" => "Save",
+        "MACRO" => "C# Macros", "EXPORT_BINARY" => "Binary DXF", "EXPORT" => "Export DXF", "NEW" => "New", "OPEN" => "Open", "SAVE" => "Save",
         _ => command.Length > 1 ? char.ToUpper(command[0]) + command[1..].ToLowerInvariant() : command
     };
 }

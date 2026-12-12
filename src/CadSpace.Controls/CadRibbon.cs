@@ -133,7 +133,7 @@ public sealed class CadRibbon : UserControl
             case "Layout": Group("Layouts", "LAYOUT_NEW", "LAYOUT_RENAME", "LAYOUT_DELETE"); Group("View", "TOP", "ZOOM"); break;
             case "3D Modeling": Group("Mesh Primitives", "BOX", "CYLINDER", "SPHERE", "CONE"); Group("Mesh Surfaces", "EXTRUDE", "REVOLVE", "SWEEP", "LOFT"); Group("Mesh Booleans", "UNION", "SUBTRACT", "INTERSECT"); Group("Transform", "ROTATE3D", "MIRROR3D", "ALIGN3D"); break;
             case "View": Group("Views", "TOP", "3DORBIT", "ZOOM"); Group("Palettes", "PROPERTIES", "TOOLPALETTES", "LAYER", "LINETYPE"); Group("Workspace", "OPTIONS", "CLEANSCREENON"); break;
-            case "Manage": Group("Drawing", "LAYER", "LINETYPE", "QSELECT"); Group("Workspace", "OPTIONS", "RENDERSTATS", "UISTATS"); Group("Recovery", "RECOVER"); break;
+            case "Manage": Group("Drawing", "LAYER", "LINETYPE", "QSELECT"); Group("Workspace", "OPTIONS", "RENDERSTATS", "UISTATS"); Group("Automation", "MACRO"); Group("Recovery", "RECOVER"); break;
             case "Output": Group("Native Project", "SAVE"); Group("Interchange", "EXPORT", "EXPORT_BINARY"); break;
             case "Polyline": Group("Polyline", "PEDIT", "JOIN", "PLINEWID", "STRETCH", "EXPLODE"); Group("Modify", "MOVE", "COPY", "SCALE", "ERASE"); break;
             case "Hatch": Group("Hatch and Gradient", "HATCHEDIT", "GRADIENT", "HATCHGENERATEBOUNDARY"); Group("Modify", "MOVE", "COPY", "ERASE"); break;

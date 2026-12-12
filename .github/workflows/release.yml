@@ -73,6 +73,7 @@ jobs:
           CADSPACE_DIMENSION_OUTPUT=artifacts/dimension-audit dotnet run --project tests/CadSpace.Dimension.Tests -c Release
           python tests/fixtures/dimensions.py artifacts/dimension-audit
           CADSPACE_SPLINE_OUTPUT=artifacts/spline-audit dotnet run --project tests/CadSpace.Spline.Tests -c Release
+          dotnet run --project tests/CadSpace.Scripting.Tests -c Release
           python tests/fixtures/splines.py artifacts/spline-audit
           CADSPACE_HATCH_OUTPUT=artifacts/hatch-audit dotnet run --project tests/CadSpace.Hatch.Tests -c Release
           python tests/fixtures/hatches.py artifacts/hatch-audit

@@ -20,6 +20,13 @@
     <ProjectReference Include="../CadSpace.Dxf/CadSpace.Dxf.csproj" />
     <PackageReference Include="Uno.WinUI.Graphics3DGL" Version="6.7.135" Condition="'$(TargetFramework)' == 'net10.0-browserwasm'" />
   </ItemGroup>
+  <!-- C# macros compile with Roslyn at run time: desktop only, so the trimmed browser build stays Roslyn-free. -->
+  <PropertyGroup Condition="'$(TargetFramework)' == 'net10.0-desktop'">
+    <DefineConstants>$(DefineConstants);CADSPACE_MACROS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-desktop'">
+    <ProjectReference Include="../CadSpace.Scripting/CadSpace.Scripting.csproj" />
+  </ItemGroup>
   <ItemGroup Condition="'$(TargetFramework)' == 'net10.0-browserwasm'">
     <EmbeddedResource Remove="Platforms/WebAssembly/WasmScripts/WorkspaceSettings.js" />
     <EmbeddedResource Include="Platforms/WebAssembly/WasmScripts/WorkspaceSettings.js" LogicalName="CadSpace.App.WasmScripts.WorkspaceSettings.js" />
