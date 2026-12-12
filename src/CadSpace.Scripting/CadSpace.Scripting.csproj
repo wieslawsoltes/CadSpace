@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><TargetFramework>net10.0</TargetFramework><Description>C# macros for CadSpace: Roslyn script compilation, a typed macro API over sessions/commands, and single-undo-step execution with rollback.</Description></PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../CadSpace.Engine/CadSpace.Engine.csproj" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Scripting" Version="4.14.0" />
+  </ItemGroup>
+</Project>

@@ -1,5 +1,12 @@
 # Changelog
 
+## C# macros (unreleased)
+
+- Added MACRO/MAC: a reusable C# macro editor (Run/Check/Stop, open/save `.csx`, output) in the Manage ribbon and Tools menu.
+- Added `CadSpace.Scripting`: Roslyn compilation with cached scripts and line-numbered diagnostics, plus a `MacroContext` API for geometry, selection, transforms, layers and command-line commands.
+- Added `CadDocument.BeginTransaction`/`CadTransaction`: a macro run is one Undo step; errors and cancellation restore the drawing. Undo, Redo and Load are refused while a transaction is open.
+- Macros run on desktop only; the browser build excludes Roslyn and can edit/save `.csx` files. Macros are trusted, unsandboxed code. Added 13 headless tests. See docs/MACROS.md.
+
 ## Rational spline editing (unreleased)
 
 - Added SPLINEDIT/SPE, reusable indexed control-point/weight editing and curve-preserving interior knot insertion.

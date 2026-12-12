@@ -118,6 +118,7 @@ public sealed partial class CadWorkspace : UserControl
             case "CLEANSCREENON": _cleanScreen = true; ApplyChrome(); NotifyPreferences(); break;
             case "CLEANSCREENOFF": _cleanScreen = false; ApplyChrome(); NotifyPreferences(); break;
             case "OPTIONS": ShowOptions(); break;
+            case "MACRO": ShowMacroEditor(); break;
             case "UISTATS": DispatcherQueue.TryEnqueue(ReportUiBounds); break;
         }
     }

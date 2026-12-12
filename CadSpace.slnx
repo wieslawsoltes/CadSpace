@@ -4,12 +4,14 @@
     <Project Path="src/CadSpace.Model/CadSpace.Model.csproj" />
     <Project Path="src/CadSpace.Dxf/CadSpace.Dxf.csproj" />
     <Project Path="src/CadSpace.Engine/CadSpace.Engine.csproj" />
+    <Project Path="src/CadSpace.Scripting/CadSpace.Scripting.csproj" />
     <Project Path="src/CadSpace.Rendering/CadSpace.Rendering.csproj" />
     <Project Path="src/CadSpace.Controls/CadSpace.Controls.csproj" />
     <Project Path="src/CadSpace.App/CadSpace.App.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CadSpace.Spline.Tests/CadSpace.Spline.Tests.csproj" />
+    <Project Path="tests/CadSpace.Scripting.Tests/CadSpace.Scripting.Tests.csproj" />
     <Project Path="tests/CadSpace.Hatch.Tests/CadSpace.Hatch.Tests.csproj" />
     <Project Path="tests/CadSpace.Dimension.Tests/CadSpace.Dimension.Tests.csproj" />
     <Project Path="tests/CadSpace.Editing.Tests/CadSpace.Editing.Tests.csproj" />

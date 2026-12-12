@@ -38,6 +38,7 @@ Enter one command or prompted value at a time. Coordinates use invariant decimal
 | EXTRUDE | EXT | Selected closed XY polylines/circles; height. Retains original profiles. |
 | REVOLVE | REV | Selected polylines; axis start; axis end; angle up to 360 degrees. Creates a sampled surface, not a capped solid. |
 | DIST | DI | Two points; reports distance and coordinate delta. |
+| MACRO | MAC | Opens the C# macro editor (desktop runs; browser edits/saves only). Each run is one Undo step. See [C# macros](MACROS.md). |
 | AREA | AA | Reports area of selected closed polylines using their tessellated boundary. |
 | UNDO | U | Undo the most recent document transaction. |
 | REDO | REDO | Redo the most recently undone transaction. |
@@ -67,7 +68,7 @@ See [line-editing details and boundaries](LINE-EDITING.md). Modification errors 
 | PERSPECTIVE | PERSPECTIVE | 1 perspective, 0 orthographic. |
 | CLIP3D | CLIP3D | x,y,z,nx,ny,nz or OFF; retains normal·(point-origin) <= 0, uncapped display only. |
 
-The complete registry has **92 commands**. EXPLODE handles analytic bulged-polyline segments as arcs. SelectAll is limited to visible entities of the active layout. Mesh tools do not imply ACIS/B-rep or every AutoCAD option.
+The complete registry has **93 commands**. EXPLODE handles analytic bulged-polyline segments as arcs. SelectAll is limited to visible entities of the active layout. Mesh tools do not imply ACIS/B-rep or every AutoCAD option.
 
 Tab accepts completion in an idle command box; F2 expands history, F12 toggles dynamic input, and Ctrl+1 toggles Properties. Snap options expose per-mode choices including line intersections/perpendiculars and circle/arc tangents. Browser shortcuts may take precedence.
 

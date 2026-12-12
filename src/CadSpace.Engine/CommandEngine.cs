@@ -52,6 +52,7 @@ public sealed partial class CommandEngine(CadSession session)
         new("CLEANSCREENON", "CLEANSCREENON", "Hide ribbon and palettes without changing the drawing", "Workspace"),
         new("CLEANSCREENOFF", "CLEANSCREENOFF", "Restore the saved workspace controls", "Workspace"),
         new("OPTIONS", "OP", "Workspace and display preferences", "Workspace"),
+        new("MACRO", "MAC", "Write, open and run C# macros against the active drawing", "Tools"),
         new("RENDERSTATS", "RS", "Report actual scene, overlay and GPU draw counts", "View"),
         new("STRETCH", "S", "Crossing corners, base point and displacement point; supported vertices", "Modify"),
         new("QSELECT", "QS", "Filter kind,layer,mode,scope; * wildcard, Replace/Add/Remove, All/Selection", "Edit"),
@@ -126,6 +127,7 @@ public sealed partial class CommandEngine(CadSession session)
                     case "CLEANSCREENON":
                     case "CLEANSCREENOFF":
                     case "OPTIONS":
+                    case "MACRO":
                         ViewRequested?.Invoke(_active); Cancel(); return;
                     case "RENDERSTATS": case "LAYER": case "LINETYPE": case "ZOOM": case "TOP": case "3DORBIT": ViewRequested?.Invoke(_active); Cancel(); return;
                     case "AREA":

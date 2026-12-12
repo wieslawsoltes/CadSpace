@@ -4,8 +4,10 @@ using CadSpace.Geometry;
 namespace CadSpace.Model;
 
 /// <summary>Atomic immutable revisions with bounded undo history.</summary>
-public sealed class CadDocument
+public sealed partial class CadDocument
 {
+    private const int MaximumUndoSteps = 256;
+
     private readonly Stack<(string Name, Drawing State)> _undo = new();
     private readonly Stack<(string Name, Drawing State)> _redo = new();
     private Drawing? _saved;
@@ -19,16 +21,20 @@ public sealed class CadDocument
     public void Edit(string name, Func<Drawing, Drawing> edit)
     {
         var next = edit(Drawing); if (next == Drawing) return; Validate(next);
-        _undo.Push((name, Drawing)); _redo.Clear(); Drawing = next;
-        if (_undo.Count > 256) { var retained = _undo.Take(256).Reverse().ToArray(); _undo.Clear(); foreach (var item in retained) _undo.Push(item); }
+        if (_transaction is null)
+        {
+            PushUndo(name, Drawing);
+        }
+
+        Drawing = next;
         Notify();
     }
     public void Add(string name, params Entity[] entities) => Edit(name, s => s with { Entities = s.Entities.AddRange(entities) });
-    public void Undo() { if (_undo.TryPop(out var p)) { _redo.Push((p.Name, Drawing)); Drawing = p.State; Notify(); } }
-    public void Redo() { if (_redo.TryPop(out var p)) { _undo.Push((p.Name, Drawing)); Drawing = p.State; Notify(); } }
+    public void Undo() { ThrowIfInTransaction(); if (_undo.TryPop(out var p)) { _redo.Push((p.Name, Drawing)); Drawing = p.State; Notify(); } }
+    public void Redo() { ThrowIfInTransaction(); if (_redo.TryPop(out var p)) { _undo.Push((p.Name, Drawing)); Drawing = p.State; Notify(); } }
     public void MarkUnsaved() { _saved = null; Changed?.Invoke(); }
     public void MarkSaved() { _saved = Drawing; Changed?.Invoke(); }
-    public void Load(Drawing drawing) { Validate(drawing); Drawing = drawing; _saved = drawing; _undo.Clear(); _redo.Clear(); Notify(); }
+    public void Load(Drawing drawing) { ThrowIfInTransaction(); Validate(drawing); Drawing = drawing; _saved = drawing; _undo.Clear(); _redo.Clear(); Notify(); }
     private void Notify() { Revision++; Changed?.Invoke(); }
     public static void ValidateEntity(Entity entity, Drawing drawing, int depth = 0)
     {

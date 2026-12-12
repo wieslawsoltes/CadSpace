@@ -37,6 +37,7 @@ internal static class CadShellArtwork
             case "EXPORT": case "EXPORT_BINARY": Sheet(); p.Color = new SKColor(229, 194, 114); Arrow(19, 19); break;
             case "RECOVER": Sheet(); canvas.DrawCircle(12, 21, 7, p); L(12, 16, 12, 21); L(12, 21, 16, 23); break;
             case "HELP": canvas.DrawCircle(16, 16, 12, p); L(16, 22, 16, 24); using (var path = new SKPath()) { path.MoveTo(11, 11); path.CubicTo(12, 4, 25, 7, 19, 14); path.LineTo(16, 17); canvas.DrawPath(path, p); } break;
+            case "MACRO": Sheet(); L(11, 14, 8, 18); L(8, 18, 11, 22); L(23, 14, 26, 18); L(26, 18, 23, 22); L(19, 12, 15, 24); break;
             case "OPTIONS": canvas.DrawCircle(16, 16, 8, p); canvas.DrawCircle(16, 16, 3, p); for (var i = 0; i < 8; i++) { var a = MathF.PI * i / 4; L(16 + 9 * MathF.Cos(a), 16 + 9 * MathF.Sin(a), 16 + 13 * MathF.Cos(a), 16 + 13 * MathF.Sin(a)); } break;
             case "PROPERTIES": case "PROPERTIESCLOSE": case "UISTATS": R(3, 4, 26, 24); L(3, 11, 29, 11); L(12, 11, 12, 28); L(3, 18, 29, 18); L(3, 23, 29, 23); break;
             case "TOOLPALETTES": case "TOOLPALETTESCLOSE": case "ARRAY": for (var x = 4; x < 29; x += 9) for (var y = 4; y < 29; y += 9) R(x, y, 6, 6); break;
